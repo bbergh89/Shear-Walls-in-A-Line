@@ -221,3 +221,108 @@ input:focus, select:focus {
         grid-template-columns: 1fr;
     }
 }
+
+/* Visualization Styles */
+.visual-line-container {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 2rem;
+    overflow-x: auto;
+    padding: 3.5rem 1.5rem 3.5rem 1.5rem;
+    background-color: #0d1117;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    margin-top: 1rem;
+}
+
+.visual-pier {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(210, 153, 34, 0.15);
+    border: 2px solid #d29922;
+    border-radius: 4px;
+    box-sizing: border-box;
+    height: 120px;
+    min-width: 60px;
+    flex-shrink: 0;
+}
+
+.visual-pier::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    opacity: 0.15;
+    background: repeating-linear-gradient(45deg, transparent, transparent 10px, #d29922 10px, #d29922 11px);
+    border-radius: 2px;
+    pointer-events: none;
+}
+
+.visual-stud-boundary {
+    position: absolute;
+    top: -5px;
+    bottom: -5px;
+    width: 6px;
+    background-color: var(--primary-hover);
+    border-radius: 3px;
+    box-shadow: 0 0 5px rgba(88, 166, 255, 0.4);
+    z-index: 2;
+}
+
+.visual-stud-boundary.left { left: -4px; }
+.visual-stud-boundary.right { right: -4px; }
+
+.visual-label-sw {
+    font-weight: 700;
+    color: #fff;
+    font-size: 1.1rem;
+    z-index: 1;
+    text-shadow: 0px 2px 4px rgba(0,0,0,0.8);
+}
+
+.visual-label-detail {
+    font-size: 0.8rem;
+    color: #f0b84b;
+    z-index: 1;
+    text-shadow: 0px 2px 4px rgba(0,0,0,0.8);
+    font-weight: 500;
+}
+
+.visual-label-studs {
+    position: absolute;
+    top: 50%;
+    font-size: 0.75rem;
+    color: var(--primary-hover);
+    white-space: nowrap;
+    font-weight: 600;
+    background-color: var(--card-bg);
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: 1px solid var(--border-color);
+    z-index: 3;
+}
+
+.visual-label-studs.left { 
+    left: 16px; 
+    transform: translate(-50%, -50%) rotate(-90deg); 
+}
+
+.visual-label-studs.right { 
+    right: 16px; 
+    transform: translate(50%, -50%) rotate(-90deg); 
+}
+
+.pier-length-label {
+    position: absolute;
+    top: -30px;
+    font-size: 0.9rem;
+    color: #c9d1d9;
+    font-weight: 600;
+    background-color: var(--card-bg);
+    padding: 2px 8px;
+    border-radius: 4px;
+    border: 1px solid var(--border-color);
+}

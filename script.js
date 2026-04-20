@@ -310,7 +310,38 @@ calculateBtn.addEventListener('click', () => {
         });
     }
 
-    if (hasError) return;
+    if (hasError) {
+        document.getElementById('visualization-card').style.display = 'none';
+        return;
+    }
+
+    // --- Generate Visualization ---
+    const swLabel = document.getElementById('sw-label').value || 'SW';
+    const visContainer = document.getElementById('visualization-container');
+    const visCard = document.getElementById('visualization-card');
+    
+    let visHtml = '';
+    piers.forEach(p => {
+        const V_assigned = V_total * (p.k / sum_k);
+        visHtml += `
+            <div class="visual-pier" style="flex: ${p.b};">
+                <div class="visual-stud-boundary left"></div>
+                <div class="visual-stud-boundary right"></div>
+                
+                <span class="pier-length-label">${p.b} ft</span>
+                
+                <span class="visual-label-sw" style="color: var(--primary-hover); font-size: 1rem; margin-bottom: 2px;">${V_assigned.toFixed(1)} lbs</span>
+                <span class="visual-label-sw">${swLabel}</span>
+                <span class="visual-label-detail">${sheath}" w/ ${nailType}@${nailSpacing}"</span>
+                
+                <span class="visual-label-studs left" style="text-align: center;">(${studQty}) ${studSize}<br>${holdown}</span>
+                <span class="visual-label-studs right" style="text-align: center;">(${studQty}) ${studSize}<br>${holdown}</span>
+            </div>
+        `;
+    });
+    visContainer.innerHTML = visHtml;
+    visCard.style.display = 'block';
+    // ----------------------------
 
     // 3. Distribute Force
     let resultsHtml = '';

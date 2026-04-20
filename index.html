@@ -136,6 +136,14 @@
                         </select>
                     </div>
                 </div>
+                
+                <div class="form-group row">
+                    <div class="input-col">
+                        <label for="sw-label">SW Designation Label</label>
+                        <input type="text" id="sw-label" value="SW1" placeholder="e.g. SW1">
+                    </div>
+                </div>
+
 
                 <h2>4. Pier Configurations</h2>
                 <div id="piers-container">
@@ -177,7 +185,18 @@
 
             <!-- OUTPUTS COLUMN -->
             <section class="results-panel">
-                
+                <div class="card" id="visualization-card" style="display: none;">
+                    <h2>Visual Representation</h2>
+                    <div id="visualization-container" class="visual-line-container"></div>
+                </div>
+
+                <div class="card">
+                    <h2>Distribution Results</h2>
+                    <div id="results-container">
+                        <p class="placeholder-text">Click Calculate to generate distributions.</p>
+                    </div>
+                </div>
+
                 <div class="card result-equations">
                     <h2>Methodology & Equations</h2>
                     <div class="math-content">
@@ -222,13 +241,6 @@
                         <div class="equation">
                             \[ V_{\text{distributed}, i} = V_{\text{total}} \times \left( \frac{k_i}{\sum k_j} \right) \]
                         </div>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <h2>Distribution Results</h2>
-                    <div id="results-container">
-                        <p class="placeholder-text">Click Calculate to generate distributions.</p>
                     </div>
                 </div>
 
